@@ -16,28 +16,31 @@ class BedrockService:
         self,
         profile_name="ai-learning",
         region_name="us-east-1",
-        model_id="amazon.nova-lite-v1:0"
+        model_id="amazon.nova-lite-v1:0",
+        client=None
     ):
 
         self.model_id = model_id
+        if client is not None:
+            self.client = client
+        else:
+            session = boto3.Session(
+                profile_name=profile_name,
+                region_name=region_name
+            )
+            config = Config(
+                connect_timeout=5,
+                read_timeout=30,
+                retries={
+                    "max_attempts": 2,
+                    "mode": "standard"
+                }
+            )
 
-        session = boto3.Session(
-            profile_name=profile_name,
-            region_name=region_name
-        )
-        config = Config(
-            connect_timeout=5,
-            read_timeout=30,
-            retries={
-                "max_attempts": 2,
-                "mode": "standard"
-            }
-        )
-
-        self.client = session.client(
-            "bedrock-runtime",
-            config=config
-        )
+            self.client = session.client(
+                "bedrock-runtime",
+                config=config
+            )
 
         logger.info(
             "Bedrock service initialized. Model: %s",
