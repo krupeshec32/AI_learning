@@ -36,7 +36,6 @@ try:
     '''
     response = client.converse(
         modelId=model_id,
-
         system=[
             {
                 "text": (
