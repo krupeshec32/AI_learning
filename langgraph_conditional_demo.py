@@ -112,11 +112,23 @@ app = workflow.compile()
 
 
 # Step 11: Execute graph
+
+#Valid
+'''
 result = app.invoke({
     "customer_id": "C1001",
     "historical_average": 150.0,
     "current_amount": 7500.0
 })
+'''
+
+# Zero historical_average
+result = app.invoke({
+    "customer_id": "C1003",
+    "historical_average": 0.0,
+    "current_amount": 500.0
+})
 
 print("\nFinal State:")
 print(result)
+
